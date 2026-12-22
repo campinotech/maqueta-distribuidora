@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Maqueta catálogo móvil</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--rosa:#a8246f;--rosa2:light-dark(#a8246f,#f08cc2);--bg:light-dark(#fff,#1b1218);--sup:light-dark(#f7eef3,#2a1d25);--ink:light-dark(#26121d,#fbeef5);--sec:light-dark(#6d5563,#c9afbd);--lin:light-dark(#ead9e2,#45313c);--ok:light-dark(#1c6b45,#7fd6a8);--mal:light-dark(#a33a00,#ffb187);--fondo:light-dark(#f3d9e7,#120a0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--rosa2);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+#lado{display:none}
+#app{position:relative;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+header{background:var(--rosa);color:#fff;padding:10px 14px 12px;flex:none}
+.top{display:flex;align-items:center;gap:8px;min-height:44px}
+#logo{font-weight:800;font-size:21px;line-height:1.1;padding:0;color:#fff;text-align:left}
+#logo small{display:block;font-size:13px;font-weight:600}
+#quien{flex:none;background:var(--sup);padding:7px 14px;display:flex;align-items:center;gap:10px;min-height:46px;font-size:15px;border-bottom:1px solid var(--lin)}#quien.con{border-left:6px solid var(--rosa2);padding-left:10px}
+#quien span{flex:1;font-size:14px;line-height:1.25;color:var(--sec)}#quien b,.para b{display:block;font-size:19px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}.para{border-left:6px solid var(--rosa2);padding-left:10px;font-size:14px;line-height:1.25;color:var(--sec)}#quien button{color:var(--rosa2);font-weight:700;padding:0 4px;flex:none}
+#carro{flex:none;display:none;justify-content:space-between;align-items:center;margin:8px 12px;padding:0 16px;min-height:52px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700}
+.pasos{display:flex;gap:6px;font-size:14px;font-weight:600;color:var(--sec)}.pasos span{flex:1;border-top:4px solid var(--lin);padding-top:6px}.pasos .si{border-color:var(--rosa2);color:var(--ink)}
+.seg{display:flex;background:var(--sup);border-radius:14px;padding:4px}.seg button{flex:1;border-radius:11px;font-weight:700}.seg [aria-pressed=true]{background:var(--rosa);color:#fff}
+.top .sp{flex:1}
+.pill{background:#fff;color:#7d1650;border-radius:22px;padding:0 14px;font-weight:700}
+.pill2{border:1.5px solid #ffffffa0;color:#fff;border-radius:22px;padding:0 13px;font-weight:600}
+.bus{display:flex;gap:8px;margin-top:8px}
+.bus input{flex:1;height:46px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:#26121d;font-size:16px}
+.bus input::placeholder{color:#75606c}
+.bus button{background:#7d1650;color:#fff;border-radius:12px;padding:0 14px;font-weight:700}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;flex:none;scrollbar-width:none;border-bottom:1px solid var(--lin)}
+#cats button{flex:none;border-radius:22px;padding:0 14px;background:var(--sup);font-weight:600;font-size:15px}
+#cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--lin);border-bottom:1px solid var(--lin)}
+.p{background:var(--bg);display:flex;flex-direction:column;padding:10px 10px 12px;position:relative}
+.p .ver{text-align:left;padding:0;display:block;width:100%}
+.foto{height:142px;background:#fff;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.foto img{max-width:92%;max-height:134px;object-fit:contain}
+.foto .tono{width:78px;height:104px;border-radius:40px 40px 14px 14px}
+.nom{font-weight:600;font-size:15px;line-height:1.25;margin-top:8px;min-height:38px}
+.cod{font-size:14px;color:var(--sec)}
+.cod b{color:var(--ink)}
+.precio{font-size:23px;font-weight:800;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums}
+.bs{font-size:13px;color:var(--sec)}
+.inv{font-size:14px;font-weight:600;color:var(--ok)}.inv.no{color:var(--mal)}
+.mas{margin-top:8px;border-radius:12px;background:var(--rosa);color:#fff;font-weight:700;width:100%}
+.mas.on{background:var(--ink);color:var(--bg)}
+.mas:disabled{background:var(--sup);color:var(--sec);cursor:default}
+.pie{padding:14px;font-size:14px;color:var(--sec)}
+.pie button{color:var(--rosa2);font-weight:700;padding:0;text-decoration:underline}
+nav{display:flex;border-top:1px solid var(--lin);background:var(--bg);flex:none;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1 1 auto;padding:0 2px;min-height:56px;font-weight:600;font-size:14px;color:var(--sec)}
+nav [aria-current=page]{color:var(--rosa2);box-shadow:inset 0 3px var(--rosa2)}
+.sec{padding:18px 16px;display:grid;gap:14px}
+h2{font-size:24px;line-height:1.1;font-weight:800}h3{font-size:17px}
+.lin{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--lin)}
+.num{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;background:var(--sup);border-radius:10px;font-size:20px;font-weight:700;flex:none}
+.step input{width:76px;height:44px;text-align:center;border:1.5px solid var(--lin);border-radius:10px;background:var(--bg);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:26px;font-weight:800}
+.go{background:var(--rosa);color:#fff;font-weight:700;border-radius:14px;min-height:52px;width:100%;padding:0 14px}
+.go:disabled{background:var(--sup);color:var(--sec);cursor:default}
+.sua{background:var(--sup);border-radius:14px;min-height:48px;padding:0 16px;font-weight:700}
+label{font-weight:600;font-size:15px;display:grid;gap:5px}
+.campo{height:48px;width:100%;border:1.5px solid var(--lin);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+textarea.campo{height:auto;padding:10px 12px;line-height:1.4;resize:vertical}
+.aviso{border:2px solid var(--rosa2);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}.aviso b{display:block;font-size:14px;color:var(--rosa2)}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}dt{font-size:14px;color:var(--sec)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{font-size:14px;font-weight:600;line-height:1.3;padding:3px 10px;border-radius:12px;background:light-dark(#efd9e5,#4a3240);color:var(--ink)}
+.est{font-size:14px;font-weight:700}
+.ban{padding:18px 16px}.ban section{display:grid;gap:14px;align-content:start}.ban .seg button{font-size:14px;padding:0 4px}td,th{vertical-align:top;padding-left:10px!important}td:first-child,th:first-child{padding-left:0!important}.ban th{white-space:nowrap}
+.ban .d,.ban.det .lis{display:none}.ban.det .d{display:grid}.acc{display:grid;gap:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nota{background:var(--sup);border-radius:12px;padding:12px 14px;font-size:15px}
+.chico{font-size:14px;color:var(--sec)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 0;border-bottom:1px solid var(--lin)}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:var(--sec);font-weight:600}
+pre{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--sup);border-radius:12px;padding:12px 14px;margin:0}
+#velo{position:absolute;inset:0;background:#26121d99;display:none;align-items:flex-end;z-index:5}
+#velo.on{display:flex}
+#hoja{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;border:2px solid var(--lin);border-radius:14px;padding:11px 14px}
+.op[aria-pressed=true]{border-color:var(--rosa2);background:var(--sup)}
+.op b{display:block;font-size:17px}
+.big{height:220px}.big img{max-height:212px}
+#toast{position:absolute;left:14px;right:14px;bottom:138px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;z-index:9;display:none;pointer-events:none}
+@media(min-width:860px){
+body{display:grid;grid-template-columns:minmax(0,1fr) 412px;justify-content:center;align-items:center;gap:clamp(24px,6vw,90px);padding:24px max(5vw,24px);grid-template-columns:minmax(0,480px) 412px}
+#lado{display:grid;gap:16px}#lado ul{gap:11px!important}
+#lado h1{font-size:clamp(34px,4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#lado ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+#lado li b{display:block;font-size:18px}
+#app{height:min(860px,calc(100vh - 48px));border:11px solid #26121d;border-radius:46px;box-shadow:0 24px 60px #5a103a40}
+header{padding-top:16px}
+body.fac{display:block}.fac #lado{display:none}.fac #app{width:100%;max-width:1180px;margin:0 auto;height:calc(100vh - 48px);border-width:6px;border-radius:20px}
+.fac #velo{align-items:center;justify-content:center}.fac #hoja{max-width:460px;border-radius:20px}.fac #toast{left:auto;right:20px;bottom:20px}
+.ban{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:32px;padding:24px}.ban .d,.ban.det .lis{display:grid}.ban .solo{display:none}.acc{grid-template-columns:1fr 1fr 1fr;align-items:end;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--lin);padding:14px 0 18px;margin-bottom:-24px}.acc button{min-height:52px}
+}
+</style></head><body>
+<aside id="lado">
+<h1>El catálogo que el vendedor lleva en la mano</h1>
+<ul>
+<li><b>Enséñalo sin temor</b>El vendedor ve un solo precio y ningún nombre de lista. Sin cliente, sale la lista más alta.</li>
+<li><b>Empieza por el cliente</b>Toca «Iniciar pedido». El catálogo toma sus precios y su nombre queda a la vista.</li>
+<li><b>Anota por código</b>1066, 5 bultos, listo. Como en la hoja, pero con precio e inventario a la vista.</li>
+<li><b>Cierra el pedido</b>Del carrito pasas a despacho y pago, y confirmas. El inventario se reserva y sale un resumen sin precios.</li>
+<li><b>Cambia de rol</b>Toca «JJ Samar» y entra como administrador, para precios e inventario, o como facturación, para la bandeja de pedidos.</li>
+</ul>
+<p>Maqueta con productos, precios e inventario del catálogo de diciembre. Los clientes, los pedidos, los bultos de 12 y la lista Mayor son de muestra.</p>
+</aside>
+<div id="app">
+<header>
+<div class="top"><button id="logo"><span id="marca">JJ Samar</span><small id="rol"></small></button><span class="sp"></span><button class="pill" id="blista"></button></div>
+<div class="bus" id="bus"><input id="q" type="search" placeholder="Producto, tono o código" aria-label="Buscar producto"><button id="brap">Código</button></div>
+</header>
+<div id="quien"></div>
+<div id="cats"></div>
+<main id="m" tabindex="-1"></main>
+<button id="carro"></button>
+<nav id="nav"></nav>
+<div id="velo"><div id="hoja" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="toast" role="status"></div>
+</div>
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=PRODUCTOS.map(([id,n,div,bcv,inv,und,cat,foto])=>({id,n,div,bcv,inv,und,cat,foto,bulto:id>=1063&&id<=1067?24:12}));
+const por=Object.fromEntries(P.map(p=>[p.id,p]));
+const LISTAS={bcv:['BCV','La que usa la mayoría de los clientes'],div:['Divisa','Clientes puntuales, menor precio'],may:['Mayor','Compra grande y prepagada']};
+const cl=(n,rif,tel,dir,lista,dias,ret)=>({n,rif,tel,dir,lista,dias,ret});
+const DIR=[cl('Perfumería La Esquina','J-00000001-0','0414-555-0101','Quíbor, Lara','bcv',7,true),cl('Comercial Doña Rosa','V-00000002-0','0424-555-0102','Barquisimeto, Lara','bcv',7,false),cl('Inversiones El Portal','J-00000003-0','0412-555-0103','Zona Divisa','div',7,false),cl('Bodegón Central','J-00000004-0','0416-555-0104','Barquisimeto, Lara','may',0,true)];
+const CATS=['Todos',...new Set(P.map(p=>p.cat))];
+const INI={lista:'bcv',cat:'Todos',ago:false,ped:{},cli:-1,dir:DIR,env:[],inv:{},sis:{},man:{},mov:[],carga:0,rol:'v',corr:0,nota:'',pago:'cre',t:{bcv:947,par:1080,dif:15,rec:3,mdiv:20,mbcv:7,mmay:10}};
+const K='maqueta-catalogo-1';let S;
+try{S=Object.assign(structuredClone(INI),JSON.parse(localStorage.getItem(K)||'{}'))}catch{S=structuredClone(INI)}
+const migrar=()=>{if(S.admin!=null&&!S.v2)S.rol=S.admin?'a':'v';S.v2=1;S.env.forEach((e,i)=>{e.num??=1001+S.env.length-1-i;e.est??='nue';e.f??=Date.now();e.v=!e.v||e.v=='Ana Rivas'?NOM.v:e.v=='Administración'?NOM.a:e.v});if(!S.v3){const h=new Set(S.env.map(e=>e.num));S.env.push(...muestras().filter(e=>!h.has(e.num)));S.v3=1};S.admin=S.rol=='a'};
+if(!S.dir[S.cli]){S.cli=-1;S.ped={}}let pend=null,tab='cat',q='',qc='',qi='',paso=1,adm='pre',bajo=false,fs=0,ff='nue';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const f=(n,d=2)=>n.toLocaleString('es-VE',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const r2=x=>Math.round(x*100)/100;
+// Con los valores iniciales, Divisa y BCV dan exactamente los precios del Excel
+function precio(p,l=S.lista){const t=S.t,k=(1+t.rec/100)/1.03*(1+t.dif/100)/1.15,c=p.div/1.2*k;
+ return r2(l=='div'?c*(1+t.mdiv/100):l=='may'?c*(1+t.mmay/100):p.bcv/1.2*k*(1+t.mdiv/100)*(1+t.mbcv/100)/1.07)}
+// Reservan los pedidos que todavia no se han facturado, tambien los devueltos
+const usado=id=>S.env.reduce((a,e)=>a+(e.est=='fac'?0:e.l.reduce((b,l)=>b+(l[0]==id?l[1]:0),0)),0);
+const sis=p=>S.sis[p.id]??p.inv,fisico=p=>S.inv[p.id]??p.inv,libre=p=>fisico(p)-usado(p.id),quien=()=>S.dir[S.cli];
+const TONO=[['Negro Azul','#141a33'],['Negro','#17120f'],['Castaño Oscuro','#38211a'],['Castaño','#5d3827'],['Chocolate','#4a2a1c'],['Rub[ií] Ap','#8d1226'],['Rub[ií]($| )','#7a1a28'],['Cobrizo','#b0562a'],['Violeta','#4a1a3a'],['Platino|Plata','#ddd0b8'],['Extra Claro','#d1b98e'],['Rubio Claro','#c39a5f'],['Rubio Oscuro','#7d5a38'],['Rubio','#a1794a']];
+const foto=p=>p.foto?`<img src="img/p${p.foto}.webp" alt="" loading="lazy">`:`<span class="tono" style="background:${(TONO.find(t=>RegExp(t[0]).test(p.n))||[0,'#cdb7c3'])[1]}" title="Color aproximado, falta la foto"></span>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ');
+const inv=p=>{const n=libre(p);return n<=0?'<div class="inv no">Agotado</div>':`<div class="inv${n<=12?' no':''}">${n} en inventario</div>`};
+const bs=p=>`<div class="bs">Bs ${f(precio(p)*S.t.bcv/p.und)}${p.und>1?' cada pieza':''}</div>`;
+let tt;function toast(s){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+let foco;function abrir(h){if(!$('velo').classList.contains('on'))foco=document.activeElement;$('hoja').innerHTML=h;$('velo').classList.add('on');$('hoja').scrollTop=0;($('hoja').querySelector('[data-foco]')||$('hoja')).focus()}
+function cerrar(){pend=null;$('velo').classList.remove('on');foco?.isConnected&&foco.focus()}
+function poner(id,n){const p=por[id],max=Math.max(0,libre(p));n=Math.max(0,Math.floor(+n||0));if(n>max){n=max;toast(`Solo quedan ${max} unidades de ${p.id}`)}if(n)S.ped[id]=n;else delete S.ped[id];save()}
+const alta=()=>Object.keys(LISTAS).map(l=>[P.reduce((a,p)=>a+precio(p,l),0),l]).sort((a,b)=>b[0]-a[0])[0][1];
+const para=()=>quien()?`<div class="para">Pedido para <b>${esc(quien().n)}</b></div>`:'';
+const lineas=()=>Object.entries(S.ped).filter(([i])=>por[i]).map(([i,n])=>({p:por[i],n}));
+const total=()=>lineas().reduce((a,l)=>a+r2(precio(l.p)*l.n),0);
+function catalogo(){
+ const nq=norm(q),b=P.filter(p=>(S.cat=='Todos'||q||p.cat==S.cat)&&(!q||String(p.id).startsWith(q.trim())||nq.split(' ').every(w=>norm(p.n+' '+p.cat).includes(w))));
+ const v=b.filter(p=>S.ago||libre(p)>0),no=b.length-b.filter(p=>libre(p)>0).length;
+ return `<div class="grid">${v.map(p=>`<article class="p"><button class="ver" data-a="ver" data-id="${p.id}"><div class="foto">${foto(p)}</div><div class="nom">${esc(p.n)}</div><div class="cod">Código <b>${p.id}</b></div><div class="precio">$${f(precio(p))}</div>${bs(p)}${inv(p)}</button><button class="mas${S.ped[p.id]?' on':''}" data-a="agregar" data-id="${p.id}" ${libre(p)<=0?'disabled':''}>${libre(p)<=0?'Agotado':S.ped[p.id]?S.ped[p.id]+' en el carrito':'Agregar'}</button></article>`).join('')}</div>
+ <div class="pie">${v.length?'':'<p>No hay productos disponibles con esa búsqueda.</p>'}${no?`<p>${no} ${no==1?'producto agotado':'productos agotados'}. <button data-a="ago">${S.ago?'Ocultar':'Ver también'}</button></p>`:''}<p>Precios con IVA incluido.</p></div>`}
+const pasos=n=>`<div class="pasos">${['Carrito','Datos','Listo'].map((t,i)=>`<span class="${i<n?'si':''}">${t}</span>`).join('')}</div>`;
+const NOM={v:'Jesymar Peña',a:'Jesus Peña',f:'Mary Quintana'};
+// Dias de calendario, no bloques de 24 horas: lo de anoche es «ayer»
+const rel=t=>{const d=x=>new Date(x).setHours(0,0,0,0),n=Math.round((d(Date.now())-d(t))/864e5);return n<=0?'Hoy':n==1?'Ayer':n<30?`Hace ${n} días`:n<60?'Hace un mes':`Hace ${Math.floor(n/30)} meses`};
+const tags=(e,v)=>`<span class="tags">${v?`<span>${esc(e.v)}</span>`:''}<span>${rel(e.f)}</span></span>`;
+const fecha=t=>{const d=new Date(t);return d.toLocaleDateString('es-VE',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s/g,' ')};
+const EST={nue:['En facturación','sec'],fac:['Facturado','ok'],dev:['Devuelto','mal']},ped=n=>S.env.find(e=>e.num==n);
+const hora=t=>new Date(t).toLocaleString('es-VE',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),cant=e=>e.l.length+(e.l.length==1?' producto':' productos');
+const marca=e=>`<span class="est" style="color:var(--${EST[e.est][1]})">${EST[e.est][0]}</span>`;
+const pedidos=()=>`<div class="sec"><h2>Pedidos</h2>${S.env.map(e=>`<button class="op" data-a="verenv" data-id="${e.num}"><span><b>${esc(e.c)}</b><span class="chico">Pedido ${e.num} · ${cant(e)}${S.admin?` · lista ${LISTAS[e.lista][0]}`:''}</span><br>${marca(e)}${tags(e,S.admin)}</span><span class="num">$${f(e.t)}</span></button>`).join('')||'<p>Todavía no hay pedidos enviados.</p>'}</div>`;
+function carrito(){const L=lineas(),c=quien(),falta=S.admin&&c&&c.lista!=S.lista;if(!c)return `<div class="sec"><h2>Carrito</h2><p>No hay ningún pedido abierto. Para empezar uno, elige primero el cliente.</p><button class="go" data-a="elegir">Iniciar pedido</button></div>`;
+ return `<div class="sec">${pasos(1)}<h2>Carrito</h2>${S.corr?`<div class="nota">Estás corrigiendo el pedido ${S.corr}. Al confirmarlo vuelve a facturación.</div>`:''}${falta?`<div class="nota">Este cliente tiene asignada la lista ${LISTAS[c.lista][0]} y el carrito está en ${LISTAS[S.lista][0]}. <button data-a="lista" data-id="${c.lista}" style="color:var(--rosa2);font-weight:700;padding:0">Usar ${LISTAS[c.lista][0]}</button></div>`:''}
+ <div>${L.map(({p,n})=>`<div class="lin"><b>${esc(p.n)}</b><span class="num">$${f(precio(p)*n)}</span><span class="chico">Código ${p.id} · $${f(precio(p))} c/u</span><span></span><span class="step"><button data-a="menos" data-id="${p.id}" aria-label="Quitar uno">−</button><input id="n${p.id}" data-n="${p.id}" inputmode="numeric" value="${n}" aria-label="Unidades"><button data-a="uno" data-id="${p.id}" aria-label="Sumar uno">+</button></span><button data-a="quitar" data-id="${p.id}" style="color:var(--mal);font-weight:600">Quitar</button></div>`).join('')||'<p>El carrito está vacío. Agrega productos desde el catálogo o por código.</p>'}</div>
+ ${L.length?`<div class="tot"><span>Total</span><span>$${f(total())}</span></div><button class="go" data-a="datos">Continuar</button>`:''}<button class="sua" data-a="tab" data-id="cat">Seguir agregando</button>
+ <button class="sua" data-a="descartar" style="color:var(--mal)">Descartar pedido</button></div>`}
+function datos(){const c=quien(),T=total(),b=r2(T/1.16),L=lineas();
+ return `<div class="sec">${pasos(2)}<h2>Cerrar el pedido</h2>${c?`<div><h3>${esc(c.n)}</h3><p class="chico">${esc(c.rif||'Sin RIF')} · ${esc(c.tel||'Sin WhatsApp')}</p></div>
+ <label>Dirección de despacho<input class="campo" id="k-dir" data-k="dir" value="${esc(S.desp??c.dir)}" autocomplete="off"></label>
+ <label>Condición de pago<select class="campo" id="k-pago" data-k="pago">${c.dias?`<option value="cre" ${S.pago=='cre'?'selected':''}>Crédito a ${c.dias} días</option>`:''}<option value="con" ${S.pago=='con'||!c.dias?'selected':''}>De contado</option></select></label>
+ <label>Nota para quien factura<textarea class="campo" id="k-nota" data-k="nota" rows="3" maxlength="300" placeholder="Ej.: despachar en la mañana, cobrar a 7 días">${esc(S.nota)}</textarea><span class="chico" style="font-weight:400">Opcional. No sale en el resumen del cliente.</span></label>`:''}
+ <table><tr><td>${L.length} ${L.length==1?'producto':'productos'}, sin IVA</td><td>$${f(b)}</td></tr><tr><td>IVA 16 %</td><td>$${f(T-b)}</td></tr></table>
+ <div class="tot"><span>Total</span><span>$${f(T)}</span></div><p class="chico">Bs ${f(T*S.t.bcv)} a la tasa BCV de hoy. El monto en bolívares se ajusta a la tasa del día del pago.</p>
+ <button class="go" data-a="enviar" ${c&&L.length?'':'disabled'}>Confirmar pedido</button><button class="sua" data-a="volverc">Volver al carrito</button></div>`}
+function listo(){const e=S.env[0];return `<div class="sec">${pasos(3)}<h2>Pedido ${e.num} confirmado</h2><p>${esc(e.c)} · ${e.l.length} ${e.l.length==1?'producto':'productos'} · <b>$${f(e.t)}</b><br>${esc(e.pago)}${e.dir?`<br>Despacho: ${esc(e.dir)}`:''}</p>${aviso(e)}<div class="nota">Ya está en la bandeja de facturación y el inventario quedó reservado.</div><h3>Resumen para el cliente</h3><pre>${esc(msg(e))}</pre><button class="go" data-a="copiar" data-id="${e.num}">Copiar para WhatsApp</button><button class="sua" data-a="tab" data-id="env">Ver mis pedidos</button><button class="sua" data-a="otro">Tomar otro pedido</button><p class="chico">En esta maqueta nada se envía de verdad.</p></div>`}
+const pedido=()=>paso==3&&S.env.length?listo():paso==2&&quien()&&lineas().length?datos():carrito();
+const real=()=>(S.t.par/S.t.bcv-1)*100;
+function ej(){const x=por[S.ej||1066];return `<table><tr><th>${esc(x.n)}</th><th>Sin IVA</th><th>Con IVA</th></tr>${['div','bcv','may'].map(l=>`<tr><td>${LISTAS[l][0]}</td><td>${f(precio(x,l)/1.16)}</td><td><b>${f(precio(x,l))}</b></td></tr>`).join('')}</table>`}
+function dif(){const r=real(),d=S.t.dif-r;return Number.isFinite(r)?`La diferencia real es <b>${f(r,1)} %</b>. ${Math.abs(d)<.05?'Es la que estás aplicando.':`Estás aplicando ${f(S.t.dif,1)} %, ${f(Math.abs(d),1)} puntos ${d>0?'por encima':'por debajo'}. <button data-a="usar" style="color:var(--rosa2);font-weight:700;padding:0">Usar ${f(r,1)} %</button>`}`:'Escribe las dos tasas.'}
+const cam=(k,t)=>`<label>${t}<input class="campo" id="t-${k}" data-t="${k}" inputmode="decimal" value="${String(S.t[k]).replace('.',',')}"></label>`;
+const precios=()=>`<h2>Precios</h2>
+<h3>Tasas de hoy</h3><div class="dos">${cam('bcv','BCV')}${cam('par','Paralelo')}</div><div class="nota" id="dif">${dif()}</div>
+<h3>Costo real</h3><div class="dos">${cam('rec','Recargo de compra %')}${cam('dif','Diferencial aplicado %')}</div>
+<h3>Margen de cada lista</h3><div class="dos">${cam('mdiv','Divisa %')}${cam('mbcv','BCV, sobre Divisa %')}${cam('mmay','Mayor %')}</div>
+<h3>Así queda</h3><div id="ej">${ej()}</div><p class="chico">Cambiar la tasa solo mueve los bolívares. Los precios en dólares cambian cuando cambias el diferencial o un margen.</p><button class="sua" data-a="reset">Reiniciar la maqueta</button>`;
+const existencias=()=>{const w=norm(qi);return P.filter(p=>(String(p.id).startsWith(qi.trim())||norm(p.n).includes(w))&&(!bajo||libre(p)<=12)).map(p=>{const u=usado(p.id);return `<button class="op" data-a="ajuste" data-id="${p.id}"><span><b style="font-size:16px">${esc(p.n)}</b><span class="chico">Código ${p.id} · ${fisico(p)} en depósito${u?`, ${u} reservadas`:''}</span></span><span class="num" style="${libre(p)<=12?'color:var(--mal)':''}">${libre(p)}</span></button>`}).join('')||'<p>No hay productos con esa búsqueda.</p>'};
+const inventario=()=>`<h2>Inventario</h2><div class="nota">${S.carga?`Última carga del Excel: <b>${hora(S.carga)}</b>`:'Existencias del catálogo del 3 de diciembre. <b>Falta la carga de hoy.</b>'}</div><button class="go" data-a="excel">Cargar Excel del sistema</button><input class="campo" id="qi" type="search" placeholder="Producto o código" aria-label="Buscar en inventario" value="${esc(qi)}"><label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" id="qb" style="width:24px;height:24px" ${bajo?'checked':''}>Solo 12 unidades o menos</label><p class="chico">El número de la derecha es lo disponible para vender. Toca un producto para ajustarlo a mano hasta la próxima carga.</p><div id="li" style="display:grid;gap:8px">${existencias()}</div>${S.mov.length?`<h3>Últimos ajustes</h3><div>${S.mov.slice(0,8).map(m=>`<div class="lin"><span>${esc(por[m.id].n)}<br><span class="chico">${esc(m.por)}</span></span><b class="num">${m.de} → ${m.a}</b></div>`).join('')}</div>`:''}`;
+const administrar=()=>`<div class="sec"><div class="seg"><button data-a="adm" data-id="pre" aria-pressed="${adm=='pre'}">Precios</button><button data-a="adm" data-id="inv" aria-pressed="${adm=='inv'}">Inventario</button></div>${adm=='pre'?precios():inventario()}</div>`;
+function hojaAjuste(id){const p=por[id],u=usado(id);abrir(`<h2>${esc(p.n)}</h2><p class="chico">Código ${p.id} · ${fisico(p)} en depósito, ${u} reservadas</p><div class="dos"><label>Unidades en depósito<input class="campo" id="aj" data-foco inputmode="numeric" value="${fisico(p)}"></label><label>Motivo<select class="campo" id="mo"><option>Entrada de mercancía</option><option>Conteo físico</option><option>Daño o pérdida</option></select></label></div><button class="go" data-a="ajustar" data-id="${id}">Guardar ajuste</button><button class="sua" data-a="cerrar">Cancelar</button>`)}
+const ROL={v:['Vendedor','Catálogo, clientes, carrito y sus pedidos'],a:['Administrador','Además, precios, inventario y listas'],f:['Facturación','Solo la bandeja de pedidos, pensada para la computadora']};
+function hojaRol(){abrir(`<h2>¿Quién usa la app?</h2>${Object.entries(ROL).map(([k,[a,b]])=>`<button class="op" data-a="rol" data-id="${k}" aria-pressed="${k==S.rol}"><span><b>${NOM[k]}</b><span style="font-weight:600">${a}</span><br><span class="chico">${b}</span></span></button>`).join('')}<p class="chico">En la app real cada persona entra con su usuario y su clave, y el rol lo asigna quien administra.</p>`)}
+function hojaElegir(){const c=quien();abrir(`<h2>${c?'Cambiar de cliente':'Primero elige el cliente'}</h2><p class="chico">${c?`Pedido abierto para ${esc(c.n)}.`:'El catálogo toma sus precios.'}</p>${S.dir.map((c,i)=>`<button class="op" data-a="tomar" data-id="${i}" aria-pressed="${i==S.cli}"><span><b>${esc(c.n)}</b><span class="chico">${esc(c.dir||'Sin dirección')}</span></span>${S.admin?`<span class="chico">Lista ${LISTAS[c.lista][0]}</span>`:''}</button>`).join('')}<button class="sua" data-a="nuevo" data-id="p">Cliente nuevo</button>${c?'<button class="sua" data-a="descartar" style="color:var(--mal)">Descartar pedido</button>':''}<button class="sua" data-a="cerrar">Cerrar</button>`)}
+const cuantos=()=>{const n=lineas().length;return n+(n==1?' producto':' productos')};
+function asignar(i,vacia){const p=pend,c=S.dir[i];S.corr=0;if(vacia)S.ped={};S.cli=+i;S.lista=c.lista;S.desp=null;S.nota='';S.pago='cre';save();cerrar();if(tab!='ped')tab='cat';else paso=1;pintar(1);toast(`Pedido para ${c.n}${S.admin?`, lista ${LISTAS[S.lista][0]}`:''}`);if(p)p()}
+// Con productos en el carrito nunca se cambia de cliente sin preguntar
+function empezar(i){const c=quien();i=+i;if(c&&i!=S.cli&&lineas().length){const n=S.dir[i];return abrir(`<h2>Ya hay un pedido abierto</h2><p>Es para <b>${esc(c.n)}</b> y tiene ${cuantos()}.</p><button class="go" data-a="cerrar">Seguir con ${esc(c.n)}</button><button class="sua" data-a="vaciar" data-id="${i}">Descartarlo y empezar uno para ${esc(n.n)}</button><button class="sua" data-a="pasar" data-id="${i}">Pasar los productos a ${esc(n.n)}, con sus precios</button>`)}
+ if(i==S.cli){const p=pend;cerrar();if(tab!='ped')tab='cat';pintar(1);return p&&p()}asignar(i)}
+function soltar(){S.cli=-1;S.corr=0;S.ped={};S.desp=null;S.nota='';S.pago='cre';paso=1;save();cerrar();tab='cat';pintar(1);toast('Sin pedido abierto. Catálogo de consulta')}
+const conCliente=fn=>{if(quien())return fn();hojaElegir();pend=fn};
+function pintar(arriba){
+ if(S.rol=='f')tab='fac';document.body.classList.toggle('fac',S.rol=='f');if(tab=='adm'&&!S.admin)tab='cat';const c=quien(),L=lineas();if(!c)S.lista=alta();
+ $('blista').style.display=S.admin&&c&&tab!='env'?'':'none';$('blista').textContent='Lista '+LISTAS[S.lista][0];$('rol').textContent=ROL[S.rol][0]+': '+NOM[S.rol]+' ▾';
+ $('bus').style.display=$('cats').style.display=tab=='cat'?'':'none';
+ $('quien').className=c?'con':'';$('quien').style.display=(c?!/adm|fac|env/.test(tab):tab=='cat')&&!(tab=='ped'&&paso==3)?'':'none';
+ $('quien').innerHTML=c?`<span>Pedido para <b>${esc(c.n)}</b></span><button data-a="elegir">Cambiar</button>`:'<span>Catálogo de consulta</span><button data-a="elegir">Iniciar pedido</button>';
+ $('carro').style.display=tab=='cat'&&L.length?'flex':'none';$('carro').innerHTML=`<span>${L.length} ${L.length==1?'producto':'productos'} · $${f(total())}</span><span>Ver carrito</span>`;
+ $('cats').innerHTML=CATS.map(c=>`<button data-a="cat" data-id="${c}" aria-pressed="${c==S.cat}">${c}</button>`).join('');
+ const n=L.length,d=S.env.filter(e=>e.est=='dev').length;$('nav').style.display=tab=='fac'?'none':'';$('nav').innerHTML=[['cat','Catálogo'],['cli','Clientes'],['ped','Carrito'+(n?` (${n})`:'')],['env','Pedidos'+(d?` (${d})`:'')],...(S.admin?[['adm','Administrar']]:[])].map(([k,t])=>`<button data-a="tab" data-id="${k}" ${k==tab?'aria-current="page"':''} ${k=='env'&&d?`aria-label="Pedidos, ${d} por corregir" style="color:var(--mal)"`:''}>${t}</button>`).join('');
+ const y=$('m').scrollTop;$('m').innerHTML=tab=='cat'?catalogo():tab=='cli'?directorio():tab=='ped'?pedido():tab=='env'?pedidos():tab=='fac'?facturacion():administrar();$('m').scrollTop=arriba?0:y}
+function clientes(){const w=norm(qc),L=S.dir.map((c,i)=>({c,i})).filter(({c})=>norm(c.n+' '+c.rif+' '+c.dir).includes(w));
+ return L.map(({c,i})=>`<button class="op" data-a="cliente" data-id="${i}"><span><b>${esc(c.n)}</b><span class="chico">${esc(c.dir||'Sin dirección')}</span></span>${S.admin?`<span class="chico">Lista ${LISTAS[c.lista][0]}</span>`:''}</button>`).join('')||'<p>No hay clientes con esa búsqueda.</p>'}
+const directorio=()=>`<div class="sec"><h2>Clientes</h2><input class="campo" id="qc" type="search" placeholder="Nombre, RIF o zona" aria-label="Buscar cliente" value="${esc(qc)}"><div id="lc" style="display:grid;gap:8px">${clientes()}</div><button class="sua" data-a="nuevo">Cliente nuevo</button><p class="chico">Clientes de muestra.</p></div>`;
+function verCliente(i){const c=S.dir[i],P=S.env.filter(e=>e.c==c.n);abrir(`<h2>${esc(c.n)}</h2><table>${[['RIF',c.rif],['WhatsApp',c.tel],['Dirección',c.dir],...(S.admin?[['Lista de precios',LISTAS[c.lista][0]]]:[]),['Crédito',c.dias?c.dias+' días':'De contado'],['Agente de retención',c.ret?'Sí':'No']].map(([a,b])=>`<tr><td class="chico">${a}</td><td><b>${esc(b||'Falta')}</b></td></tr>`).join('')}</table><p class="chico">${P.length?`${P.length} ${P.length==1?'pedido enviado':'pedidos enviados'} en esta maqueta.`:'Todavía no tiene pedidos.'}</p><button class="go" data-a="tomar" data-id="${i}">Tomar pedido</button><button class="sua" data-a="editar" data-id="${i}">Editar datos</button><button class="sua" data-a="cerrar">Cerrar</button>`)}
+function form(i,o){const c=S.dir[i]||cl('','','','','bcv',7,false),t=(k,l,x='')=>`<label>${l}<input class="campo" id="c-${k}" value="${esc(c[k])}" autocomplete="off" ${x}></label>`;
+ abrir(`<h2>${S.dir[i]?'Editar cliente':'Cliente nuevo'}</h2>${S.admin||S.dir[i]?'':'<p class="chico">Empieza con los precios de consulta. Administración decide si le corresponden otros.</p>'}${t('n','Nombre o razón social','data-foco')}<div class="dos">${t('rif','RIF')}${t('tel','WhatsApp','inputmode="tel"')}</div>${t('dir','Dirección de despacho')}<div class="dos">${S.admin?`<label>Lista de precios<select class="campo" id="c-lista">${Object.entries(LISTAS).map(([k,[a]])=>`<option value="${k}" ${k==c.lista?'selected':''}>${a}</option>`).join('')}</select></label>`:''}${t('dias','Días de crédito','inputmode="numeric"')}</div><label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" id="c-ret" style="width:24px;height:24px" ${c.ret?'checked':''}>Es agente de retención</label><button class="go" data-a="guardarc" data-id="${S.dir[i]?i:o?'p':''}">Guardar cliente</button><button class="sua" data-a="cerrar">Cancelar</button>`)}
+function ficha(id){const p=por[id],n=S.ped[id]||0;
+ abrir(`<div class="foto big">${foto(p)}</div><h2>${esc(p.n)}</h2><div><div class="cod">Código <b>${p.id}</b></div><div class="precio" style="font-size:32px">$${f(precio(p))}</div>${bs(p)}${inv(p)}</div>
+ ${!quien()?libre(p)<=0?'':`<button class="go" data-a="agregar" data-id="${id}">Elegir cliente y agregar</button>`:libre(p)>0?`${para()}<div class="dos"><label>Cantidad<input class="campo" id="fc" inputmode="numeric" value="${n&&n%p.bulto==0?n/p.bulto:n||1}"></label><label>Se pide por<select class="campo" id="fu"><option value="1">Unidades</option><option value="${p.bulto}" ${n%p.bulto==0?'selected':''}>Bultos de ${p.bulto}</option></select></label></div><button class="go" data-a="guardar" data-id="${id}">${n?'Actualizar carrito':'Agregar al carrito'}</button>`:''}<button class="sua" data-a="cerrar">Cerrar</button>`)}
+function hojaLista(){abrir(`<h2>Lista para este pedido</h2>${para()}<p class="chico">Su lista asignada es ${LISTAS[quien().lista][0]}. El cambio vale solo para este pedido.</p>${Object.entries(LISTAS).map(([k,[a,b]])=>`<button class="op" data-a="lista" data-id="${k}" aria-pressed="${k==S.lista}"><span><b>${a}</b><span class="chico">${b}</span></span><span class="num">$${f(precio(por[1066],k))}</span></button>`).join('')}<p class="chico">Ejemplo con el desodorante Balance Men de 70 g.</p>`)}
+function rapido(){abrir(`<h2>Anotar por código</h2>${para()}<div class="dos"><label>Código<input class="campo" id="rc" data-foco inputmode="numeric" autocomplete="off" placeholder="1066"></label><label>Cantidad<input class="campo" id="rn" inputmode="numeric" autocomplete="off" placeholder="5"></label></div><label>Se pide por<select class="campo" id="ru"><option value="u">Unidades</option><option value="b">Bultos</option></select></label><div class="nota" id="ri">Escribe el código y aparece el producto.</div><button class="go" data-a="anotar">Anotar y seguir</button><div id="rl" class="chico"></div><button class="sua" data-a="cerrar">Terminar</button>`)}
+function info(){const p=por[$('rc').value.trim()];$('ri').innerHTML=p?`<b>${esc(p.n)}</b><br>$${f(precio(p))} · ${Math.max(0,libre(p))} en inventario · bulto de ${p.bulto}`:$('rc').value?'Ese código no está en el catálogo.':'Escribe el código y aparece el producto.';return p}
+function anotar(){const p=info(),n=parseInt($('rn').value);if(!p)return $('rc').focus();if(!(n>0))return $('rn').focus();
+ if(libre(p)<=0)return toast(p.id+' está agotado');
+ poner(p.id,n*($('ru').value=='b'?p.bulto:1));$('rl').innerHTML=lineas().map(l=>`<div class="lin"><span>${l.p.id} ${esc(l.p.n)}</span><b>${l.n}</b></div>`).join('');$('rc').value=$('rn').value='';info();$('rc').focus();pintar()}
+const aviso=e=>e.nota?`<div class="aviso"><b>Nota para quien factura</b>${esc(e.nota)}</div>`:'';
+const msg=e=>`Hola, ${e.c}. Este es tu pedido ${e.num}:\n\n${e.l.map(([i,n])=>`${n} × ${por[i].n}`).join('\n')}\n\nVendedor: ${e.v}\nFecha: ${fecha(e.f)}\n\nSi algo no coincide, avísanos antes del despacho.`;
+function verEnv(i){const e=ped(i);abrir(`<h2>Pedido ${e.num}</h2><div><h3>${esc(e.c)}</h3>${marca(e)}${e.fac?` · factura ${esc(e.fac)}`:''}${tags(e,S.admin)}</div>${e.est=='dev'?`<div class="aviso"><b>Facturación lo devolvió</b>${esc(e.mot)}</div><button class="go" data-a="corregir" data-id="${e.num}">Corregir pedido</button><button class="sua" data-a="anular" data-id="${e.num}" style="color:var(--mal)">Anular pedido</button>`:''}${aviso(e)}<table><tr><th>Producto</th><th>Unidades</th><th>Precio</th></tr>${e.l.map(([c,n,p])=>`<tr><td>${c} ${esc(por[c].n)}</td><td>${n}</td><td>${f(p)}</td></tr>`).join('')}</table><p class="chico">${esc(e.pago||'')}. ${S.admin?`Lista ${LISTAS[e.lista][0]}, total`:'Total'} $${f(e.t)} con IVA.</p><h3>Resumen para el cliente</h3><pre>${esc(msg(e))}</pre><button class="sua" data-a="copiar" data-id="${e.num}">Copiar para WhatsApp</button><button class="sua" data-a="cerrar">Cerrar</button>`)}
+// --- Facturacion
+function facturacion(){const L=S.env.filter(e=>e.est==ff),e=L.find(e=>e.num==fs)||L[0],n=k=>S.env.filter(e=>e.est==k).length;
+ return `<div class="ban${fs&&e&&e.num==fs?' det':''}"><section class="lis"><h2>Pedidos</h2><div class="seg">${[['nue','Nuevos'],['dev','Devueltos'],['fac','Facturados']].map(([k,a])=>`<button data-a="filtro" data-id="${k}" aria-pressed="${k==ff}">${a} (${n(k)})</button>`).join('')}</div>${L.map(x=>`<button class="op" data-a="abrirf" data-id="${x.num}" aria-pressed="${x==e}"><span><b>${esc(x.c)}</b><span class="chico">Pedido ${x.num} · ${cant(x)}${x.nota?' · con nota':''}</span>${tags(x,1)}</span><span class="num">$${f(x.t)}</span></button>`).join('')||`<p>${ff=='nue'?'No hay pedidos nuevos. Cuando un vendedor confirma uno, aparece aquí.':'No hay pedidos en esta lista.'}</p>`}</section><section class="d">${e?detalle(e):''}</section></div>`}
+function detalle(e){const b=r2(e.t/1.16);return `<button class="sua solo" data-a="abrirf" data-id="0">Volver a la bandeja</button><div><h2>Pedido ${e.num}</h2>${tags(e,1)}<p class="chico" style="margin-top:6px">Pedido hecho el ${hora(e.f)}</p></div>
+ ${e.est=='dev'?`<div class="aviso"><b>Devuelto al vendedor</b>${esc(e.mot)}</div>`:''}${e.est=='fac'?`<div class="nota"><b style="color:var(--ok)">Facturado</b>${e.fac?` con la factura ${esc(e.fac)}`:''}, ${hora(e.tf)}</div>`:''}${aviso(e)}
+ <dl>${[['Cliente',e.c],['RIF',e.rif],['WhatsApp',e.tel],['Despacho',e.dir],['Condición de pago',e.pago],['Agente de retención',e.ret?'Sí':'No']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b||'Falta')}</dd></div>`).join('')}</dl>
+ <table><tr><th>Código y producto</th><th>Unidades</th><th>Precio $<br>sin IVA</th><th>Precio Bs<br>sin IVA</th></tr>${e.l.map(([c,n,p])=>`<tr><td><b>${c}</b> ${esc(por[c].n)}</td><td><b>${n}</b></td><td>${f(p/1.16)}</td><td>${f(p/1.16*S.t.bcv)}</td></tr>`).join('')}</table>
+ <table><tr><td>Base</td><td>$${f(b)}</td><td>Bs ${f(b*S.t.bcv)}</td></tr><tr><td>IVA 16 %</td><td>$${f(e.t-b)}</td><td>Bs ${f((e.t-b)*S.t.bcv)}</td></tr><tr><td><b>Total</b></td><td><b>$${f(e.t)}</b></td><td><b>Bs ${f(e.t*S.t.bcv)}</b></td></tr></table><p class="chico">Bolívares a la tasa BCV cargada, ${f(S.t.bcv)}.</p>
+ ${e.est=='nue'?`<div class="acc"><label>Número de factura<input class="campo" id="nf" autocomplete="off" placeholder="Opcional"></label><button class="go" data-a="facturar" data-id="${e.num}">Marcar como facturado</button><button class="sua" data-a="devolver" data-id="${e.num}">Devolver al vendedor</button></div>`:e.est=='fac'&&!e.mu&&e.tf>S.carga?`<button class="sua" data-a="desmarcar" data-id="${e.num}">Quitar la marca de facturado</button>`:''}`}
+function hojaDevolver(n){const e=ped(n);abrir(`<h2>Devolver el pedido ${n}</h2><p>${esc(e.c)}. El inventario sigue reservado mientras el vendedor lo corrige.</p><label>¿Qué debe revisar?<textarea class="campo" id="mt" data-foco rows="3" maxlength="300" placeholder="Ej.: falta el RIF, confirmar la cantidad del 1066"></textarea></label><button class="go" data-a="devuelto" data-id="${n}">Devolver al vendedor</button><button class="sua" data-a="cerrar">Cancelar</button>`)}
+// --- Carga del Excel, simulada: parte de lo facturado, agrega entradas y una venta por fuera
+function archivo(){const x=Object.fromEntries(P.map(p=>[p.id,sis(p)])),ag=P.filter(p=>x[p.id]<=0).slice(0,3),may=P.reduce((a,p)=>x[p.id]>x[a.id]?p:a);ag.forEach(p=>x[p.id]=60);x[may.id]=Math.max(0,x[may.id]-36);return x}
+function hojaExcel(){const x=archivo(),C=P.filter(p=>x[p.id]!=fisico(p)),N=S.env.filter(e=>e.est!='fac'),M=Object.keys(S.man).length;
+ abrir(`<h2>Cargar existencias</h2><div class="nota"><b>existencias-sistema.xlsx</b><br><span class="chico">Archivo de muestra. En la app real se elige el Excel que exporta el sistema.</span></div>
+ ${N.length?`<div class="aviso"><b>${N.length==1?'Hay un pedido':`Hay ${N.length} pedidos`} sin marcar como ${N.length==1?'facturado':'facturados'}</b>${N.slice(0,4).map(e=>`${e.num}, ${esc(e.c)}`).join('\n')}${N.length>4?`\ny ${N.length-4} más`:''}\nSi alguno ya se facturó en el sistema, márcalo antes de cargar. Si no, se descontaría dos veces.</div>`:''}
+ <p>${P.length} productos leídos, <b>${C.length} con cambios</b>.${M?` ${M==1?'Se reemplaza un ajuste manual':`Se reemplazan ${M} ajustes manuales`}.`:''}</p><div>${C.slice(0,6).map(p=>`<div class="lin"><span>${p.id} ${esc(p.n)}</span><b class="num">${fisico(p)} → ${x[p.id]}</b></div>`).join('')}${C.length>6?`<p class="chico" style="margin-top:8px">Y ${C.length-6} más.</p>`:''}</div>
+ <button class="go" data-a="cargar">${N.length?(N.length==1?'No está facturado, cargar':'No están facturados, cargar'):'Cargar existencias'}</button><button class="sua" data-a="cerrar">Cancelar</button>`)}
+const A={
+ cat(id){S.cat=id;q=$('q').value='';save();pintar(1)},ver:ficha,agregar(id){conCliente(()=>ficha(id))},cerrar,vaciar(i){asignar(i,1)},pasar(i){asignar(i)},soltar,descartar(){const c=quien();if(!lineas().length)return soltar();abrir(`<h2>¿Descartar este pedido?</h2><p>Se borran los ${cuantos()} anotados para <b>${esc(c.n)}</b>.${S.corr?` El pedido ${S.corr} queda anulado.`:''}</p><button class="go" data-a="soltar">Descartar pedido</button><button class="sua" data-a="cerrar">Seguir con el pedido</button>`)},ago(){S.ago=!S.ago;save();pintar()},
+ tab(id){tab=id;paso=1;pintar(1)},datos(){paso=2;pintar(1)},volverc(){paso=1;pintar(1)},otro(){paso=1;tab='cli';pintar(1)},elegir:hojaElegir,
+ rol(k){S.rol=k;S.admin=k=='a';fs=0;ff='nue';if(k!='f'&&tab=='fac')tab='cat';save();cerrar();pintar(1);toast(`Entraste como ${NOM[k]}, ${ROL[k][0].toLowerCase()}`)},
+ filtro(k){ff=k;fs=0;pintar(1)},abrirf(n){fs=+n;pintar(1)},devolver:hojaDevolver,excel:hojaExcel,
+ facturar(n){const e=ped(n);e.fac=$('nf').value.trim();e.est='fac';e.tf=Date.now();e.l.forEach(([c,u])=>{const p=por[c];S.sis[c]=sis(p)-u;S.inv[c]=fisico(p)-u});fs=0;save();pintar(1);toast(`Pedido ${n} facturado`)},
+ desmarcar(n){const e=ped(n);e.l.forEach(([c,u])=>{const p=por[c];S.sis[c]=sis(p)+u;S.inv[c]=fisico(p)+u});e.est='nue';e.fac='';ff='nue';fs=+n;save();pintar(1)},
+ devuelto(n){const m=$('mt').value.trim();if(!m){$('mt').focus();return toast('Escribe qué debe revisar')}const e=ped(n);e.est='dev';e.mot=m;fs=0;save();cerrar();pintar(1);toast(`Pedido ${n} devuelto al vendedor`)},
+ corregir(n){const e=ped(n),i=S.dir.findIndex(c=>c.n==e.c);if(quien()&&lineas().length)return toast(`Primero cierra o descarta el pedido de ${quien().n}`);if(i<0)return toast('Ese cliente ya no está en el directorio');S.env=S.env.filter(x=>x!=e);S.cli=i;S.lista=e.lista;S.ped=Object.fromEntries(e.l.map(([c,u])=>[c,u]));S.nota=e.nota||'';S.desp=e.dir;S.pago=/^Cr/.test(e.pago)?'cre':'con';S.corr=e.num;S.corrf=e.f;S.corrv=e.v;save();cerrar();tab='ped';paso=1;pintar(1)},
+ anular(n){abrir(`<h2>¿Anular el pedido ${n}?</h2><p>Sus unidades vuelven a estar disponibles.</p><button class="go" data-a="anulado" data-id="${n}">Anular pedido</button><button class="sua" data-a="cerrar">Cancelar</button>`)},anulado(n){S.env=S.env.filter(e=>e.num!=n);save();cerrar();pintar(1);toast(`Pedido ${n} anulado`)},
+ cargar(){S.inv=archivo();S.sis={...S.inv};S.man={};S.carga=Date.now();save();cerrar();pintar(1);toast('Existencias actualizadas')},adm(k){adm=k;pintar(1)},ajuste:hojaAjuste,
+ ajustar(id){const p=por[id],a=parseInt($('aj').value),u=usado(id);if(!(a>=u))return toast(u?`No puede ser menor que las ${u} reservadas`:'Escribe una cantidad válida');const de=fisico(p);if(a!=de){S.inv[id]=a;S.man[id]=1;S.mov.unshift({id,de,a,por:$('mo').value})}save();cerrar();pintar();toast('Inventario actualizado')},
+ lista(id){S.lista=id;save();cerrar();pintar();toast('Pedido con lista '+LISTAS[id][0])},
+ guardar(id){poner(id,(parseInt($('fc').value)||0)*+$('fu').value);cerrar();pintar()},
+ menos(id){poner(id,S.ped[id]-1);pintar()},uno(id){poner(id,S.ped[id]+1);pintar()},quitar(id){delete S.ped[id];save();pintar()},
+ cliente:verCliente,nuevo(o){form(-1,o)},editar(i){form(i)},
+ tomar:empezar,
+ guardarc(i){const v=k=>$('c-'+k).value.trim();if(!v('n')){$('c-n').focus();return toast('Escribe el nombre del cliente')}const c=cl(v('n'),v('rif'),v('tel'),v('dir'),S.admin?v('lista'):S.dir[i]?.lista||alta(),Math.max(0,parseInt(v('dias'))||0),$('c-ret').checked);if(i==='p'){i=S.dir.push(c)-1;save();return empezar(i)}if(i==='')S.dir.push(c);else{if(i==S.cli&&S.dir[i].lista!=c.lista)S.lista=c.lista;S.dir[i]=c}save();cerrar();pintar();toast('Cliente guardado')},
+ anotar,enviar(){const L=lineas(),c=quien();if(!c||!L.length)return;const m=L.find(({p,n})=>n>libre(p));if(m){poner(m.p.id,m.n);paso=1;return pintar(1)}
+  S.env.unshift({num:S.corr||Math.max(1000,...S.env.map(e=>e.num))+1,est:'nue',f:S.corr&&S.corrf||Date.now(),v:S.corr&&S.corrv||NOM[S.rol],c:c.n,rif:c.rif,tel:c.tel,ret:c.ret,lista:S.lista,t:total(),dir:S.desp??c.dir,pago:S.pago=='con'||!c.dias?'De contado':`Crédito a ${c.dias} días`,nota:S.nota.trim(),l:L.map(({p,n})=>[p.id,n,precio(p)])});S.ped={};S.cli=-1;S.corr=0;S.desp=null;S.nota='';S.pago='cre';paso=3;save();pintar(1)},
+ verenv:verEnv,copiar(i){const t=msg(ped(i));navigator.clipboard?.writeText(t).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar. Selecciona el texto.'))},
+ usar(){S.t.dif=Math.round(real()*10)/10;save();pintar()},reset(){S=structuredClone(INI);migrar();save();tab='cat';paso=1;pintar(1);toast('Maqueta reiniciada')}};
+$('app').addEventListener('click',e=>{if(e.target==$('velo'))return cerrar();const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.id)});
+$('app').addEventListener('input',e=>{const d=e.target;if(d.id=='q'){q=d.value;pintar(1)}else if(d.id=='qc'){qc=d.value;$('lc').innerHTML=clientes()}else if(d.id=='qi'){qi=d.value;$('li').innerHTML=existencias()}else if(d.dataset.k){S[d.dataset.k=='dir'?'desp':d.dataset.k]=d.value;save()}else if(d.id=='rc')info();else if(d.dataset.t){const v=parseFloat(d.value.replace(',','.'));if(v>=0&&(v>0||!/bcv|par/.test(d.dataset.t))){S.t[d.dataset.t]=v;save();$('dif').innerHTML=dif();$('ej').innerHTML=ej()}}});
+$('app').addEventListener('change',e=>{if(e.target.dataset.n){poner(e.target.dataset.n,e.target.value);pintar()}if(e.target.id=='qb'){bajo=e.target.checked;$('li').innerHTML=existencias()}});
+$('app').addEventListener('keydown',e=>{if(e.key=='Escape')cerrar();if(e.key=='Enter'&&e.target.id=='rc'){e.preventDefault();$('rn').focus()}else if(e.key=='Enter'&&e.target.id=='rn')anotar();
+ if(e.key=='Tab'&&$('velo').classList.contains('on')){const x=[...$('hoja').querySelectorAll('button,input,select,textarea')],a=document.activeElement;if(e.shiftKey?a==x[0]||a==$('hoja'):a==x.at(-1)){e.preventDefault();(e.shiftKey?x.at(-1):x[0]).focus()}}});
+$('blista').onclick=hojaLista;$('brap').onclick=()=>conCliente(rapido);
+$('logo').onclick=hojaRol;$('carro').onclick=()=>{tab='ped';paso=1;pintar(1)};
+addEventListener('claude:export',e=>e.detail.setRows('.grid',P.map(p=>({Código:p.id,Producto:p.n,Precio:f(precio(p)),Inventario:libre(p)}))));
+migrar();pintar();
+// Pedidos de muestra de varios dias, para que la bandeja y las etiquetas no empiecen vacias
+function muestras(){const D=864e5,p=(num,dias,est,c,pago,nota,x,fac)=>{const f=Date.now()-dias*D-(dias?0:35*6e4),l=x.map(([i,n])=>[i,n,precio(por[i],c.lista)]);return{num,est,f,v:NOM.v,c:c.n,rif:c.rif,tel:c.tel,ret:c.ret,lista:c.lista,dir:c.dir,pago,nota,l,t:l.reduce((a,x)=>a+r2(x[2]*x[1]),0),mu:1,...(fac?{fac,tf:f+36e5}:{})}};
+ return[p(1000,0,'nue',DIR[1],'Crédito a 7 días','Llamar antes de despachar',[[1065,24],[1055,6]]),p(999,1,'nue',DIR[2],'Crédito a 7 días','',[[960,24]]),p(998,1,'fac',DIR[0],'Crédito a 7 días','',[[938,24],[960,12]],'00001841'),p(997,3,'fac',DIR[1],'De contado','',[[1065,12]],'00001836')]}
+}
+</script></body></html>
